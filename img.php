@@ -3,6 +3,8 @@
 
 require_once 'fof-main.php';
 
+require_user();
+
 $item_id = $_GET['item'];
 if (!$item_id) {
 	die("Missing item ID");
@@ -13,11 +15,14 @@ if (!$url) {
 	die("Missing URL");
 }
 
-// TODO: make sure we're logged in
-
 $item = fof_get_item(NULL, $item_id, false);
 if (!$item) {
 	die("couldn't get item");
+}
+
+// check that $url is actually part of item's content
+if (!stristr($item['item_content'], $url)) {
+	die("invalid url");
 }
 
 // fix relative URLs with $item['item_link']
