@@ -1032,22 +1032,24 @@ function fof_db_get_item($user_id, $item_id) {
 	$result = $statement->execute();
 	$item = fof_db_get_row($statement, NULL, TRUE);
 
-	$item['tags'] = array();
+	if ($item) {
+		$item['tags'] = array();
 
-	if ($user_id) {
-		fof_db_subscription_feed_fix($item);
+		if ($user_id) {
+			fof_db_subscription_feed_fix($item);
 
-		$query = "SELECT t.tag_name" .
-			" FROM $FOF_TAG_TABLE t, $FOF_ITEM_TAG_TABLE it" .
-			" WHERE t.tag_id = it.tag_id" .
-			" AND it.item_id = :item_id" .
-			" AND it.user_id = :user_id";
-		$statement = $fof_connection->prepare($query);
-		$statement->bindValue(':item_id', $item_id);
-		$statement->bindValue(':user_id', $user_id);
-		$result = $statement->execute();
-		while (($row = fof_db_get_row($statement)) !== false) {
-			$item['tags'][] = $row['tag_name'];
+			$query = "SELECT t.tag_name" .
+				" FROM $FOF_TAG_TABLE t, $FOF_ITEM_TAG_TABLE it" .
+				" WHERE t.tag_id = it.tag_id" .
+				" AND it.item_id = :item_id" .
+				" AND it.user_id = :user_id";
+			$statement = $fof_connection->prepare($query);
+			$statement->bindValue(':item_id', $item_id);
+			$statement->bindValue(':user_id', $user_id);
+			$result = $statement->execute();
+			while (($row = fof_db_get_row($statement)) !== false) {
+				$item['tags'][] = $row['tag_name'];
+			}
 		}
 	}
 
