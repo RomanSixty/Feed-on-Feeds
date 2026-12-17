@@ -594,7 +594,7 @@ function fof_get_item($user_id, $item_id, $run_filters = true) {
 
 	$item = fof_db_get_item($user_id, $item_id);
 
-	if ($run_filters) {
+	if (!empty($item) && $run_filters) {
 		foreach ($fof_item_filters as $filter) {
 			$item['item_content'] = $filter($item['item_content']);
 		}
