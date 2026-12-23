@@ -20,11 +20,6 @@ if (!$item) {
 	die("couldn't get item");
 }
 
-// check that $url is actually part of item's content
-if (!stristr($item['item_content'], $url)) {
-	die("invalid url");
-}
-
 // fix relative URLs with $item['item_link']
 $url = urljoin($item['item_link'], $url);
 
